@@ -1,0 +1,14 @@
+{
+  "name": "pi-hide-commands",
+  "version": "0.1.0",
+  "description": "Hide selected Pi slash commands from interactive autocomplete without disabling them.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi-package", "pi-extension", "autocomplete"],
+  "repository": {"type": "git", "url": "https://github.com/cou723/pi-hide-commands.git"},
+  "engines": {"node": ">=22.19.0"},
+  "files": ["extensions/", "README.md", "LICENSE"],
+  "pi": {"extensions": ["./extensions/hide-commands/index.ts"]},
+  "scripts": {"test": "node test/smoke-test.mjs"},
+  "peerDependencies": {"@earendil-works/pi-coding-agent": ">=1.5.2"}
+}
