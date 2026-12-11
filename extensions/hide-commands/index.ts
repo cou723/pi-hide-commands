@@ -25,7 +25,8 @@ function loadHiddenCommands(): Set<string> {
 
 function filterProvider(current: AutocompleteProvider, hidden: Set<string>): AutocompleteProvider {
   return {
-    get triggerCharacters() { return current.triggerCharacters; },
+    // Pi 1.8.0 は最後の provider に集約したトリガーを書き戻すため、getter にしない。
+    triggerCharacters: current.triggerCharacters,
     async getSuggestions(lines, row, col, options) {
       const result = await current.getSuggestions(lines, row, col, options);
       const input = (lines[row] ?? "").slice(0, col).trimStart();

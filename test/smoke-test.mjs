@@ -42,6 +42,10 @@ try {
   assert.equal(await wrapped.getSuggestions(['/model scoped-models'],0,20,options), sentinel);
   assert.equal(await wrapped.getSuggestions(['/scoped-models'],0,14,{...options,force:true}), sentinel);
   assert.deepEqual(wrapped.triggerCharacters,['#']);
+  // Pi 1.8.0 は補完のトリガーを集約し、最後の provider に書き戻す。
+  wrapped.triggerCharacters = ['#','%'];
+  assert.deepEqual(wrapped.triggerCharacters,['#','%']);
+  assert.deepEqual(stub.triggerCharacters,['#']);
   assert.deepEqual(notifications,[]);
   console.log('loader and autocomplete checks passed');
 } finally { await rm(temp,{recursive:true,force:true}); }
